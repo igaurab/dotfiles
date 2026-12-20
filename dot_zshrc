@@ -1,0 +1,45 @@
+# ~/.zshrc — managed by chezmoi (github.com/igaurab/dotfiles)
+
+# ---- Oh My Zsh ------------------------------------------------------------
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""            # empty: we set our own PS1 below
+plugins=(git)
+[ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
+
+# ---- Environment ----------------------------------------------------------
+export EDITOR="nvim"
+export VISUAL="nvim"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# ---- History --------------------------------------------------------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+
+# ---- Prompt ---------------------------------------------------------------
+export PS1='[%F{214}%n%f@%F{cyan}%m%f %F{green}%~%f]$ '
+
+# ---- Aliases --------------------------------------------------------------
+alias refresh='source ~/.zshrc'
+alias zshrc='nvim ~/.zshrc'
+alias vim='nvim'
+alias vi='nvim'
+alias v='nvim'
+
+alias ll='ls -alFh'
+alias la='ls -A'
+alias l='ls -CF'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias c='clear'
+alias mkdir='mkdir -p'
+alias grep='grep --color=auto'
+alias df='df -h'
+alias du='du -h'
+
+alias gs='git status'
+alias gd='git diff'
+alias glog='git log --oneline --graph --decorate -20'
+
+alias cz='chezmoi'

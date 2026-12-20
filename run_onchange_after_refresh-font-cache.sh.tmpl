@@ -1,0 +1,6 @@
+#!/bin/sh
+# Rebuild the font cache whenever the fonts managed by chezmoi change.
+# fonts hash: {{ range (glob (joinPath .chezmoi.sourceDir "dot_local/share/fonts/**/*.ttf")) }}{{ include . | sha256sum }} {{ end }}
+if command -v fc-cache >/dev/null 2>&1; then
+  fc-cache -f "$HOME/.local/share/fonts"
+fi
