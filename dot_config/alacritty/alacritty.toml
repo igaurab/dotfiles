@@ -1,6 +1,6 @@
-# Alacritty — classic Ubuntu terminal look (aubergine + Tango palette)
-# Font: UbuntuMono Nerd Font (Ubuntu Mono patched with Nerd Font icons)
-#   https://github.com/ryanoasis/nerd-fonts/releases/latest/download/UbuntuMono.zip
+# Alacritty — black with bright red accents
+# Font: JetBrainsMono Nerd Font (JetBrains Mono patched with Nerd Font icons)
+#   https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
 #   unzip into ~/.local/share/fonts/ then run: fc-cache -f
 
 [terminal.shell]
@@ -15,49 +15,61 @@ opacity = 1.0
 size = 13.0
 
 [font.normal]
-family = "UbuntuMono Nerd Font"
+family = "JetBrainsMono Nerd Font"
 style = "Regular"
 
 [font.bold]
-family = "UbuntuMono Nerd Font"
+family = "JetBrainsMono Nerd Font"
 style = "Bold"
 
 [font.italic]
-family = "UbuntuMono Nerd Font"
+family = "JetBrainsMono Nerd Font"
 style = "Italic"
 
 [font.bold_italic]
-family = "UbuntuMono Nerd Font"
+family = "JetBrainsMono Nerd Font"
 style = "Bold Italic"
 
 [colors.primary]
-background = "#300a24"
-foreground = "#ffffff"
+background = "#0a0a0a"
+foreground = "#e4e4e4"
 
 [colors.cursor]
-text = "#300a24"
-cursor = "#ffffff"
+text = "#0a0a0a"
+cursor = "#ff2e3b"
+
+[colors.vi_mode_cursor]
+text = "#0a0a0a"
+cursor = "#ff8a3d"
 
 [colors.selection]
-text = "#300a24"
-background = "#ffffff"
+text = "#ffffff"
+background = "#7a0f17"
+
+[colors.search.matches]
+foreground = "#0a0a0a"
+background = "#ff8a3d"
+
+[colors.search.focused_match]
+foreground = "#0a0a0a"
+background = "#ff2e3b"
 
 [colors.normal]
-black   = "#2e3436"
-red     = "#cc0000"
-green   = "#4e9a06"
-yellow  = "#c4a000"
-blue    = "#3465a4"
-magenta = "#75507b"
-cyan    = "#06989a"
-white   = "#d3d7cf"
+black   = "#1a1a1a"
+red     = "#e0202e"
+green   = "#7fb069"
+yellow  = "#e8a33d"
+blue    = "#5f8fbf"
+magenta = "#c2477a"
+cyan    = "#5fa8a8"
+white   = "#c8c8c8"
 
 [colors.bright]
-black   = "#555753"
-red     = "#ef2929"
-green   = "#8ae234"
-yellow  = "#fce94f"
-blue    = "#729fcf"
-magenta = "#ad7fa8"
-cyan    = "#34e2e2"
-white   = "#eeeeec"
+black   = "#4a4a4a"
+red     = "#ff2e3b"
+green   = "#a3d18a"
+yellow  = "#ffc266"
+blue    = "#8ab4e0"
+magenta = "#ff6b9e"
+cyan    = "#8fd4d4"
+white   = "#ffffff"
