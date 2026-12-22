@@ -1,0 +1,14 @@
+{{ if lookPath "velocitty" -}}
+#!/bin/sh
+# Velocitty terminal settings; reapplied whenever this file changes.
+# Refresh the block below with: dconf dump /org/x/velocitty/
+dconf load /org/x/velocitty/ <<'SETTINGS'
+[/]
+color-scheme='dark'
+font='JetBrainsMono Nerd Font 10'
+palette='01-White'
+use-system-font=false
+visual-bell=false
+zoom=1.75
+SETTINGS
+{{ end -}}
