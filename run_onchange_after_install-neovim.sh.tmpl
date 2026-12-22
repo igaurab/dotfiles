@@ -1,0 +1,37 @@
+{{ if and (eq .chezmoi.os "linux") (or (eq .chezmoi.arch "amd64") (eq .chezmoi.arch "arm64")) -}}
+#!/bin/sh
+# Install Neovim from its GitHub release into ~/.local (no sudo needed).
+# To upgrade: change VERSION and both checksums, which are listed as "sha256"
+# next to each file on https://github.com/neovim/neovim/releases
+set -eu
+VERSION=v0.13.0
+{{ if eq .chezmoi.arch "amd64" -}}
+NAME=nvim-linux-x86_64
+SHA256=c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0
+{{ else -}}
+NAME=nvim-linux-arm64
+SHA256=2b7008f7f7dbf794b5d9e9a21422d629b4e46df98954b67eca1e0700c21f98b8
+{{ end -}}
+
+DEST="$HOME/.local/opt/nvim-$VERSION"
+LINK="$HOME/.local/bin/nvim"
+
+if [ ! -x "$DEST/bin/nvim" ]; then
+  echo "Installing Neovim $VERSION..."
+  mkdir -p "$HOME/.local/opt"
+  TMP=$(mktemp -d "$HOME/.local/opt/.nvim-install.XXXXXX")
+  trap 'rm -rf "$TMP"' EXIT
+  curl -fsSL "https://github.com/neovim/neovim/releases/download/$VERSION/$NAME.tar.gz" -o "$TMP/nvim.tar.gz"
+  echo "$SHA256  $TMP/nvim.tar.gz" | sha256sum -c - >/dev/null
+  tar -xzf "$TMP/nvim.tar.gz" -C "$TMP"
+  "$TMP/$NAME/bin/nvim" --version >/dev/null   # make sure it runs here
+  mv "$TMP/$NAME" "$DEST"
+fi
+
+if [ -e "$LINK" ] && [ ! -L "$LINK" ]; then
+  echo "$LINK is a regular file, not a link; leaving it alone" >&2
+else
+  mkdir -p "$HOME/.local/bin"
+  ln -sfn "../opt/nvim-$VERSION/bin/nvim" "$LINK"
+fi
+{{ end -}}
