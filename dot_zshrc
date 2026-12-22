@@ -58,3 +58,12 @@ alias gd='git diff'
 alias glog='git log --oneline --graph --decorate -20'
 
 alias cz='chezmoi'
+
+# ---- Updates --------------------------------------------------------------
+# update nvim [version]: get Neovim from its GitHub releases
+update() {
+  case "$1" in
+    nvim|neovim) shift; update-nvim "$@" && rehash ;;
+    *) echo "usage: update nvim [version]" >&2; return 1 ;;
+  esac
+}

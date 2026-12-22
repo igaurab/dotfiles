@@ -1,0 +1,55 @@
+#!/bin/sh
+# Install or update Neovim from its GitHub releases into ~/.local (no sudo).
+#   update-nvim            latest stable release
+#   update-nvim v0.13.0    a specific version (also switches back to an old one)
+set -eu
+
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64)        NAME=nvim-linux-x86_64 ;;
+  Linux-aarch64|Linux-arm64) NAME=nvim-linux-arm64 ;;
+  *) echo "update-nvim: unsupported system: $(uname -sm)" >&2; exit 1 ;;
+esac
+
+OPT="$HOME/.local/opt"
+LINK="$HOME/.local/bin/nvim"
+API=https://api.github.com/repos/neovim/neovim/releases
+if [ -e "$LINK" ] && [ ! -L "$LINK" ]; then
+  echo "update-nvim: $LINK is a regular file, not a link; leaving it alone" >&2
+  exit 1
+fi
+
+mkdir -p "$OPT" "$HOME/.local/bin"
+TMP=$(mktemp -d "$OPT/.nvim-install.XXXXXX")
+trap 'rm -rf "$TMP"' EXIT
+
+if [ $# -gt 0 ]; then URL="$API/tags/$1"; else URL="$API/latest"; fi
+curl -fsSL "$URL" -o "$TMP/release.json"
+VERSION=$(sed -n 's/^ *"tag_name": *"\(v[0-9][0-9.]*\)".*/\1/p' "$TMP/release.json" | head -n 1)
+[ -n "$VERSION" ] || { echo "update-nvim: could not read the release version" >&2; exit 1; }
+DEST="$OPT/nvim-$VERSION"
+
+if [ ! -x "$DEST/bin/nvim" ]; then
+  SHA256=$(awk -v n="\"$NAME.tar.gz\"" '
+    /"name":/ { hit = index($0, n) }
+    hit && /"digest": *"sha256:/ { sub(/.*sha256:/, ""); sub(/".*/, ""); print; exit }
+  ' "$TMP/release.json")
+  [ ${#SHA256} -eq 64 ] || { echo "update-nvim: no checksum published for $VERSION" >&2; exit 1; }
+  echo "Downloading Neovim $VERSION..."
+  curl -fsSL "https://github.com/neovim/neovim/releases/download/$VERSION/$NAME.tar.gz" -o "$TMP/nvim.tar.gz"
+  echo "$SHA256  $TMP/nvim.tar.gz" | sha256sum -c - >/dev/null
+  tar -xzf "$TMP/nvim.tar.gz" -C "$TMP"
+  "$TMP/$NAME/bin/nvim" --version >/dev/null   # make sure it runs here
+  mv "$TMP/$NAME" "$DEST"
+fi
+
+TARGET="../opt/nvim-$VERSION/bin/nvim"
+OLD=$(readlink "$LINK" || true)
+if [ "$OLD" = "$TARGET" ]; then
+  echo "Neovim $VERSION is already installed and in use."
+else
+  ln -sfn "$TARGET" "$LINK"
+  echo "Now using Neovim $VERSION."
+  case "$OLD" in
+    ../opt/nvim-v*/bin/nvim) OLD=${OLD#../opt/nvim-}; echo "To go back: update-nvim ${OLD%/bin/nvim}" ;;
+  esac
+fi
