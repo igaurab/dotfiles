@@ -7,6 +7,7 @@ plugins=(git)
 [ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
 # ---- Environment ----------------------------------------------------------
+export PATH="$HOME/.local/bin:$PATH"
 export EDITOR="nvim"
 export VISUAL="nvim"
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
@@ -27,9 +28,17 @@ alias vim='nvim'
 alias vi='nvim'
 alias v='nvim'
 
-alias ll='ls -alFh'
-alias la='ls -A'
-alias l='ls -CF'
+if command -v eza >/dev/null 2>&1; then
+  alias ls='eza --icons'
+  alias ll='eza -lah --icons --git'
+  alias la='eza -a --icons'
+  alias l='eza --icons'
+else
+  alias ll='ls -alFh'
+  alias la='ls -A'
+  alias l='ls -CF'
+fi
+command -v bat >/dev/null 2>&1 && alias cat='bat --paging=never'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias c='clear'
