@@ -11,6 +11,7 @@ export PATH="$HOME/.local/bin:$PATH"
 export EDITOR="nvim"
 export VISUAL="nvim"
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"   # Rust (rustup)
 
 # ---- History --------------------------------------------------------------
 HISTFILE="$HOME/.zsh_history"
