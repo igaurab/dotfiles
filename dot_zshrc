@@ -38,7 +38,12 @@ else
   alias la='ls -A'
   alias l='ls -CF'
 fi
-command -v bat >/dev/null 2>&1 && alias cat='bat --paging=never'
+if command -v bat >/dev/null 2>&1; then
+  alias cat='bat --paging=never'
+elif command -v batcat >/dev/null 2>&1; then   # Debian/Ubuntu name
+  alias bat='batcat'
+  alias cat='batcat --paging=never'
+fi
 alias ..='cd ..'
 alias ...='cd ../..'
 alias c='clear'
