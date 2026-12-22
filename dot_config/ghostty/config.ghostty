@@ -1,0 +1,40 @@
+# Matches Velocitty: palette "01-White" (Gogh Mono White), dark
+
+# Font (Velocitty: size 10 x 1.75 zoom)
+font-family = JetBrainsMono Nerd Font
+font-size = 17.5
+
+# Colors
+background = #262626
+foreground = #FAFAFA
+cursor-color = #FAFAFA
+cursor-text = #262626
+selection-background = #FAFAFA
+selection-foreground = #262626
+bold-color = bright
+
+palette = 0=#3B3B3B
+palette = 1=#FAFAFA
+palette = 2=#FAFAFA
+palette = 3=#FAFAFA
+palette = 4=#FAFAFA
+palette = 5=#FAFAFA
+palette = 6=#FAFAFA
+palette = 7=#FAFAFA
+palette = 8=#FAFAFA
+palette = 9=#FAFAFA
+palette = 10=#FAFAFA
+palette = 11=#FAFAFA
+palette = 12=#FAFAFA
+palette = 13=#FAFAFA
+palette = 14=#FAFAFA
+palette = 15=#FAFAFA
+
+# Titlebar
+window-theme = ghostty
+window-titlebar-background = #303030
+window-titlebar-foreground = #FAFAFA
+
+# Keep the block cursor (shell integration otherwise makes it a bar at prompts)
+cursor-style = block
+shell-integration-features = no-cursor
